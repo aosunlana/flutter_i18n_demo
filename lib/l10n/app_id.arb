@@ -1,0 +1,11 @@
+{
+  "@@locale": "id",
+  "appTitle": "Demo i18n",
+  "welcomeMessage": "Selamat datang di demo internasionalisasi!",
+  "loginButton": "Masuk",
+  "logoutButton": "Keluar",
+  "settingsTitle": "Pengaturan",
+  "languageLabel": "Bahasa",
+  "selectLanguage": "Pilih Bahasa",
+  "currentLanguage": "Bahasa Saat Ini: Bahasa Indonesia"
+}

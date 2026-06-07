@@ -1,0 +1,11 @@
+{
+  "@@locale": "en",
+  "appTitle": "i18n Demo",
+  "welcomeMessage": "Welcome to the internationalization demo!",
+  "loginButton": "Login",
+  "logoutButton": "Logout",
+  "settingsTitle": "Settings",
+  "languageLabel": "Language",
+  "selectLanguage": "Select Language",
+  "currentLanguage": "Current Language: English"
+}
