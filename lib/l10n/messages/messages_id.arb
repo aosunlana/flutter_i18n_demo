@@ -1,0 +1,6 @@
+{
+  "@@locale": "id",
+  "title": "Pesan",
+  "emptyState": "Belum ada pesan",
+  "inputHint": "Ketik pesan..."
+}

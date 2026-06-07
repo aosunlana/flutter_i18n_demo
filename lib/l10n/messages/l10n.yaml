@@ -1,0 +1,6 @@
+arb-dir: lib/l10n/messages
+template-arb-file: messages_en.arb
+output-localization-file: messages_localizations.dart
+output-class: MessagesLocalizations
+output-dir: lib/l10n/messages/generated
+synthetic-package: false

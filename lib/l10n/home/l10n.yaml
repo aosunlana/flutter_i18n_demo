@@ -1,0 +1,6 @@
+arb-dir: lib/l10n/home
+template-arb-file: home_en.arb
+output-localization-file: home_localizations.dart
+output-class: HomeLocalizations
+output-dir: lib/l10n/home/generated
+synthetic-package: false

@@ -1,0 +1,6 @@
+{
+  "@@locale": "en",
+  "title": "Messages",
+  "emptyState": "No messages yet",
+  "inputHint": "Type a message..."
+}

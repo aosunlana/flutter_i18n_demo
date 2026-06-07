@@ -1,30 +1,46 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter_i18n_demo/main.dart';
+import 'package:flutter_i18n_demo/providers/locale_provider.dart';
+import 'package:flutter_i18n_demo/l10n/home/generated/home_localizations.dart';
+import 'package:flutter_i18n_demo/l10n/messages/generated/messages_localizations.dart';
+import 'package:flutter_i18n_demo/l10n/settings/generated/settings_localizations.dart';
+import 'package:flutter_i18n_demo/l10n/common/generated/common_localizations.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('i18n Demo smoke test - English default', (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({});
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    final localeProvider = LocaleProvider();
+    await localeProvider.init();
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    await tester.pumpWidget(
+      ChangeNotifierProvider.value(
+        value: localeProvider,
+        child: MaterialApp(
+          locale: localeProvider.locale,
+          supportedLocales: const [Locale('en'), Locale('id')],
+          localizationsDelegates: const [
+            HomeLocalizations.delegate,
+            MessagesLocalizations.delegate,
+            SettingsLocalizations.delegate,
+            CommonLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          home: const MyApp(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Home screen title should be visible
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Welcome to our app'), findsOneWidget);
   });
 }

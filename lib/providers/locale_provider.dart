@@ -1,4 +1,3 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -9,13 +8,14 @@ class LocaleProvider extends ChangeNotifier {
 
   Future<void> init() async {
     final prefs = await SharedPreferences.getInstance();
-    final savedLocale = prefs.getString('selected_locale');
+    final savedCode = prefs.getString('selected_locale');
 
-    if (savedLocale != null) {
-      _locale = Locale(savedLocale);
+    if (savedCode != null) {
+      _locale = Locale(savedCode);
     } else {
-      // Auto-detect on first launch
-      final deviceLocale = PlatformDispatcher.instance.locale;
+      // Auto-detect on first launch via platform dispatcher
+      final deviceLocale =
+          WidgetsBinding.instance.platformDispatcher.locale;
       if (deviceLocale.languageCode == 'id') {
         _locale = const Locale('id');
       } else {
